@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jewelry by Htet</title>
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fdf6f6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      line-height: 1.6;
+    }
+    nav {
+      background-color: #222;
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      margin: 0 20px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+    header {
+      background-color: #b30059;
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 48px;
+      margin: 0;
+    }
+    header p {
+      font-size: 20px;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 40px 0;
+    }
+    .product {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin: 20px;
+      padding: 20px;
+      width: 220px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+    }
+    .product:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .product h3 {
+      margin: 10px 0 5px 0;
+      color: #b30059;
+    }
+    .product p {
+      color: #555;
+      font-size: 16px;
+    }
+    .product button {
+      background-color: #b30059;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .product button:hover {
+      background-color: #800040;
+    }
+    #cart {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: #fff0f5;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    #cart h2 {
+      color: #b30059;
+      text-align: center;
+    }
+    #cart ul {
+      list-style: disc;
+      padding-left: 20px;
+    }
+    #cart li {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 5px;
+    }
+    #total-price {
+      font-weight: bold;
+      margin-top: 10px;
+      color: #b30059;
+      font-size: 18px;
+      text-align: center;
+    }
+    section {
+      margin: 40px auto;
+      max-width: 1000px;
+      padding: 20px;
+      background-color: #fff0f5;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    section h2 {
+      color: #b30059;
+      margin-top: 0;
+      text-align: center;
+    }
+    #checkout button {
+      margin: 5px;
+      padding: 10px 20px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      color: white;
+      background-color: #b30059;
+      transition: background-color 0.3s;
+    }
+    #checkout button:hover {
+      background-color: #800040;
+    }
+    #qr-popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+    #qr-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    #qr-content canvas {
+      margin-top: 15px;
+    }
+    #qr-close {
+      margin-top: 15px;
+      background: #b30059;
+      color: white;
+      border: none;
+      padding: 5px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 40px;
+    }
+    @media (max-width: 768px) {
+      .products {
+        flex-direction: column;
+        align-items: center;
+      }
+      .product {
+        width: 80%;
+      }
+      nav ul {
+        flex-direction: column;
+      }
+      nav ul li {
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#cart">Cart</a></li>
+      <li><a href="#checkout">Checkout</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header id="home">
+    <h1>Jewelry by Htet</h1>
+    <p>Handcrafted Mogok gem jewelry online</p>
+  </header>
+
+  <!-- Shopping Cart -->
+  <section id="cart">
+    <h2>Shopping Cart</h2>
+    <ul id="cart-items">
+      <li>Your cart is empty.</li>
+    </ul>
+    <p id="total-price">Total: $0</p>
+  </section>
+
+  <!-- Products -->
+  <section id="shop" class="products">
+    <!-- 40 placeholder products -->
+    <script>
+      const productSection = document.getElementById('shop');
+      for(let i=1;i<=40;i++){
+        const productDiv = document.createElement('div');
+        productDiv.className='product';
+        const name = `Product ${i}`;
+        const price = (Math.floor(Math.random()*200)+50); // Random $50-$250
+        productDiv.innerHTML=`
+          <img src="https://via.placeholder.com/220x200?text=Product+${i}" alt="${name}">
+          <h3>${name}</h3>
+          <p>$${price}</p>
+          <button>Add to Cart</button>
+        `;
+        productSection.appendChild(productDiv);
+      }
+    </script>
+  </section>
+
+  <!-- Checkout -->
+  <section id="checkout">
+    <h2>Checkout</h2>
+    <div id="paypal-button-container"></div>
+    <h3>Pay with Local Wallets (Scan QR)</h3>
+    <button onclick="showQR('KBZ')">KBZ Pay</button>
+    <button onclick="showQR('AYA')">AYA Pay</button>
+    <button onclick="showQR('Wave')">Wave Pay</button>
+    <button onclick="showQR('A+')">A+ Pay</button>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Jewelry by Htet</h2>
+    <p>Jewelry by Htet creates handcrafted Mogok gem jewelry combining classic beauty with modern design. Each piece is made with love and attention to detail.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: kohtethtetnaywin015@gmail.com</p>
+    <p>Facebook: Htet Nay Win</p>
+    <p>Phone: +959943106995</p>
+  </section>
+
+  <!-- QR Popup -->
+  <div id="qr-popup">
+    <div id="qr-content">
+      <h3 id="qr-title">Scan to Pay</h3>
+      <canvas id="qr-code"></canvas>
+      <br>
+      <button id="qr-close">Close</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Jewelry by Htet | All Rights Reserved
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Cart functionality
+    const buttons = document.querySelectorAll('.product button');
+    const cartItems = document.getElementById('cart-items');
+    const totalPriceEl = document.getElementById('total-price');
+    let cart = [];
+
+    function updateCart() {
+      cartItems.innerHTML = '';
+      if(cart.length === 0) {
+        cartItems.innerHTML = '<li>Your cart is empty.</li>';
+        totalPriceEl.textContent = 'Total: $0';
+        return;
+      }
+      let total = 0;
+      cart.forEach((item,index)=>{
+        const li=document.createElement('li');
+        li.textContent = `${item.name} - $${item.price}`;
+        const removeBtn=document.createElement('button');
+        removeBtn.textContent='Remove';
+        removeBtn.style.marginLeft='10px';
+        removeBtn.style.backgroundColor='#800040';
+        removeBtn.style.color='white';
+        removeBtn.style.border='none';
+        removeBtn.style.padding='2px 8px';
+        removeBtn.style.borderRadius='4px';
+        removeBtn.style.cursor='pointer';
+        removeBtn.addEventListener('click',()=>{cart.splice(index,1);updateCart();});
+        li.appendChild(removeBtn);
+        cartItems.appendChild(li);
+        total+=item.price;
+      });
+      totalPriceEl.textContent=`Total: $${total}`;
+      updateQR(total);
+    }
+
+    document.addEventListener('click', function(e){
+      if(e.target && e.target.matches('.product button')){
+        const productDiv = e.target.parentElement;
+        const productName = productDiv.querySelector('h3').innerText;
+        const productPrice = parseFloat(productDiv.querySelector('p').innerText.replace('$',''));
+        cart.push({name:productName,price:productPrice});
+        updateCart();
+      }
+    });
+
+    // PayPal
+    paypal.Buttons({
+      createOrder:function(data,actions){
+        const total=cart.reduce((sum,item)=>sum+item.price,0);
+        return actions.order.create({purchase_units:[{amount:{value:total.toFixed(2)}}]});
+      },
+      onApprove:function(data,actions){
+        return actions.order.capture().then(function(details){
+          alert('Payment completed! Thank you, '+details.payer.name.given_name);
+          cart=[];
+          updateCart();
+        });
+      }
+    }).render('#paypal-button-container');
+
+    // QR code
+    const qrPopup=document.getElementById('qr-popup');
+    const qrClose=document.getElementById('qr-close');
+    const qrTitle=document.getElementById('qr-title');
+    const qrCode=new QRious({element:document.getElementById('qr-code')});
+    let currentWallet = '';
+
+    function showQR(wallet){
+      currentWallet = wallet;
+      const total = cart.reduce((sum,item)=>sum+item.price,0);
+      qrTitle.textContent=`Scan this ${wallet} QR to pay $${total}`;
+      qrCode.value=`https://mockpay.com/${wallet}?amount=${total}`;
+      qrPopup.style.display='flex';
+    }
+
+    function updateQR(total){
+      if(currentWallet!==''){
+        qrTitle.textContent=`Scan this ${currentWallet} QR to pay $${total}`;
+        qrCode.value=`https://mockpay.com/${currentWallet}?amount=${total}`;
+      }
+    }
+
+    qrClose.addEventListener('click',()=>{qrPopup.style.display='none';currentWallet='';});
+  </script>
+
+</body>
+</html>
